@@ -272,9 +272,11 @@ class GirlsCampController(OIOnsiteContestController):
         "The score for a group of test cases is the minimum score for any of the test cases.\n"
         "The best submission is counted.\n"
         "The ranking is determined by the total score.\n"
-        "Until the end of the contest, participants can only see scoring of their submissions on example test cases. "
-        "Full scoring is available after the end of the contest."
+        "Full scoring of a submission is available as soon as it is judged."
     )
+
+    def can_see_submission_score(self, request, submission):
+        return True
 
     def uses_threshold_linear_scoring(self):
         return False
